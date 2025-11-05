@@ -117,14 +117,15 @@ const App: React.FC = () => {
 
       const contract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, web3Provider);
       const result = await contract.verify(fileHash);
+      console.log(result);
       const [owner, timestampBN] = result;
       
-      if (owner === ethers.constants.AddressZero) {
-        setVerifyStatus(Status.SUCCESS);
+      if (owner === ethers.ZeroAddress) {
+        setVerifyStatus(Status.ERROR);
         setVerifyMessage('This file has not been notarized on the blockchain.');
         setVerificationInfo(null);
       } else {
-        const timestamp = timestampBN.toNumber();
+        const timestamp = Number(timestampBN);
         setVerificationInfo({ owner, timestamp });
         setVerifyStatus(Status.SUCCESS);
         setVerifyMessage('File verification successful.');

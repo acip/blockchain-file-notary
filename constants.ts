@@ -1,5 +1,5 @@
 
-export const CONTRACT_ADDRESS = '0x054a49186638d26385213c32981a8b3658555E4a'; // A sample address on Sepolia testnet
+export const CONTRACT_ADDRESS = '0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512'; // A sample address on Sepolia testnet
 
 export const CONTRACT_ABI = [
   {
