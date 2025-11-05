@@ -28,10 +28,10 @@ const App: React.FC = () => {
   const connectWallet = useCallback(async () => {
     if (window.ethereum) {
       try {
-        const web3Provider = new ethers.providers.Web3Provider(window.ethereum);
+        const web3Provider = new ethers.BrowserProvider(window.ethereum);
         await web3Provider.send('eth_requestAccounts', []);
-        const web3Signer = web3Provider.getSigner();
-        const connectedAccount = await web3Signer.getAddress();
+        const web3Signer = await web3Provider.getSigner();
+        const connectedAccount = web3Signer.address;
         setProvider(web3Provider);
         setSigner(web3Signer);
         setAccount(connectedAccount);
