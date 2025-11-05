@@ -1,0 +1,5 @@
+{
+  "name": "Blockchain File Notary",
+  "description": "A decentralized application to notarize and verify files on the Ethereum blockchain using ethers.js. Users can timestamp a file's existence by recording its hash on-chain and later verify its integrity and notarization date.",
+  "requestFramePermissions": []
+}
